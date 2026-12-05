@@ -17,7 +17,7 @@ class ContactController extends Controller
     {
         // Honeypot: real visitors leave this empty, bots fill it in.
         if ($request->filled('website')) {
-            return redirect()->route('contact')->with('success', 'Thanks for your message!');
+            return redirect()->route('contact')->with('success', 'Thanks! I usually reply within 2 business days.');
         }
 
         $data = $request->validate([

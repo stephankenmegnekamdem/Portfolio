@@ -16,12 +16,17 @@ RUN composer dump-autoload --optimize --no-dev
 
 # Stage 3: the web server (FrankenPHP)
 FROM dunglas/frankenphp:php8.4
+
 RUN install-php-extensions bcmath
 
 WORKDIR /app
+
 COPY --from=vendor /app ./
 COPY --from=assets /app/public/build ./public/build
 COPY Caddyfile /etc/caddy/Caddyfile
+
 RUN chown -R www-data:www-data storage bootstrap/cache
 
-CMD ["sh", "-c", "php artisan config:cache && php artisan route:cache && php artisan view:cache && frankenphp run --config /etc/caddy/Caddyfile"]
+EXPOSE 8080
+
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
